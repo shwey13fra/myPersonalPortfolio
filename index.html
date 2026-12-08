@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redesign Preview — Sweta Swain</title>
+  <title>Sweta Swain — Technical Product Manager · AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
@@ -88,6 +88,11 @@
     .location { display:inline-flex; align-items:center; gap:8px; font-size:13px; letter-spacing:0.04em;
       color:var(--ink-soft); margin-bottom:20px; }
     .location .pin { width:7px; height:7px; border-radius:50%; background:var(--terra); box-shadow:0 0 10px 1px rgba(194,113,79,0.7); }
+    .hero-status { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:20px; }
+    .hero-status .location { margin-bottom:0; }
+    .avail { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:500; color:var(--ink);
+      padding:6px 14px; border-radius:100px; background:rgba(74,190,120,0.10); border:1px solid rgba(74,190,120,0.35); }
+    .avail-dot { width:7px; height:7px; border-radius:50%; background:#4abe78; box-shadow:0 0 8px 1px rgba(74,190,120,0.7); }
     /* Positioning kicker — tells a recruiter what you target, above the name */
     .hero-kicker { font-size:12px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase;
       color:var(--terra-lt); margin-bottom:14px; }
@@ -152,12 +157,14 @@
 
     /* ══ CASE STUDIES ══ */
     .cs-list { display:flex; flex-direction:column; gap:22px; }
-    .cs-three { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .cs-three { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
     .ccard { position:relative; display:flex; flex-direction:column; padding:30px; border-radius:18px;
       background:var(--nav-card); border:1px solid var(--line); overflow:hidden;
       transition:transform .3s cubic-bezier(.22,.61,.36,1), box-shadow .3s, border-color .3s, background-color .5s ease, color .5s ease; }
     .ccard:hover { transform:translateY(-6px); box-shadow:0 30px 60px rgba(0,0,0,0.45); border-color:rgba(194,113,79,0.4); }
     .ccard--lead { background:linear-gradient(140deg, rgba(194,113,79,0.16), var(--nav-card)); border-color:rgba(194,113,79,0.35); }
+    .cs-shot { display:block; width:calc(100% + 60px); max-width:none; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top;
+      margin:-30px -30px 22px; border-bottom:1px solid var(--line); background:#fff; }
     .cs-meta { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
     .cs-status { font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--terra-lt);
       background:rgba(194,113,79,0.14); padding:4px 12px; border-radius:100px; }
@@ -315,7 +322,7 @@
       .portrait-wrap { order:-1; }
       .name-underline { margin-left:auto; margin-right:auto; }
       .role, .blurb { max-width:100%; }
-      .htags, .hero-social, .hero-btns, .location { justify-content:center; }
+      .htags, .hero-social, .hero-btns, .location, .hero-status { justify-content:center; }
       .location { display:inline-flex; }
       .eyebrow::before { content:''; }
       .navlinks { display:none; }
@@ -436,7 +443,10 @@
       </div>
 
       <div class="lead">
-        <p class="location an-right r0"><span class="pin"></span> Frankfurt, Germany</p>
+        <div class="hero-status an-right r0">
+          <p class="location"><span class="pin"></span> Frankfurt, Germany</p>
+          <p class="avail"><span class="avail-dot"></span> Open to Product Manager roles in Germany</p>
+        </div>
         <p class="hero-kicker an-right r0">Technical Product · AI · Automotive</p>
         <h1 class="name an-right r1">Sweta Swain<span class="dot">.</span></h1>
         <div class="name-underline an-line"></div>
@@ -466,7 +476,7 @@
         <p class="cred-label">Software &amp; automotive systems</p>
       </div>
       <div class="cred-item">
-        <p class="cred-num">4 products shipped</p>
+        <p class="cred-num">5 products shipped</p>
         <p class="cred-label">Discovery through prototype</p>
       </div>
       <div class="cred-item">
@@ -502,6 +512,21 @@
         <div class="cs-three">
 
           <div class="ccard">
+            <img class="cs-shot" src="images/cases/babysteps.webp" alt="BabySteps — stork intro and landing screen: Every deadline. Both countries. In English. Sourced." loading="lazy" width="1600" height="1000" />
+            <div class="cs-meta"><span class="cs-status">Deployed MVP · pre-beta</span><span class="cs-year">2026</span></div>
+            <h4 class="cs-title">BabySteps Germany</h4>
+            <p class="cs-problem">Expat pregnancy in Germany is broken because every rule is published and the clock is invisible.</p>
+            <p class="cs-desc">A dual-track deadline timeline — German offices and the Indian consulate — from seven questions, with clause-cited answers in English. Discovery with 11 families; dates computed deterministically, never by the model. Six eval gates set before the results: four met, two missed, published as missed.</p>
+            <div class="cs-tags"><span class="ctag">RAG &amp; retrieval</span><span class="ctag">LLM evaluation</span><span class="ctag">Product discovery</span><span class="ctag">Next.js</span><span class="ctag">Supabase</span><span class="ctag">Claude</span></div>
+            <div class="cs-actions">
+              <a href="case-study-babysteps.html" class="btn btn-primary btn-sm">Read case study
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a href="https://babysteps-germany.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open MVP</a>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <img class="cs-shot" src="images/cases/product-compass.png" alt="Product Compass landing page" loading="lazy" width="1280" height="800" />
             <div class="cs-meta"><span class="cs-status">Live on Vercel</span><span class="cs-year">2026</span></div>
             <h4 class="cs-title">Product Compass</h4>
             <p class="cs-problem">PMs don't fail on capability — they fail on positioning, signal, and feedback.</p>
@@ -515,6 +540,7 @@
           </div>
 
           <div class="ccard">
+            <img class="cs-shot" src="images/cases/micro-pm.png" alt="Micro-PM Residency landing page" loading="lazy" width="1280" height="800" />
             <div class="cs-meta"><span class="cs-status">Live on Vercel</span><span class="cs-year">2026</span></div>
             <h4 class="cs-title">Micro-PM Residency</h4>
             <p class="cs-problem">How do aspiring PMs get real practice without a PM job?</p>
@@ -528,6 +554,7 @@
           </div>
 
           <div class="ccard">
+            <img class="cs-shot" src="images/cases/tripsync.webp" alt="TripSync landing page — Plan trips together, without the chaos" loading="lazy" width="1785" height="831" style="object-position:center" />
             <div class="cs-meta"><span class="cs-status">Shipped — MVP</span><span class="cs-year">2026</span></div>
             <h4 class="cs-title">TripSync</h4>
             <p class="cs-problem">Group travel is broken because the coordination layer doesn't exist.</p>
@@ -536,7 +563,7 @@
             <div class="cs-actions">
               <a href="case-study-tripsync.html" class="btn btn-primary btn-sm">Read case study
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-              <a href="https://group-travel-plan-407gkmcib-shwey13fras-projects.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Live</a>
+              <a href="https://group-travel-plan.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Live</a>
             </div>
           </div>
 

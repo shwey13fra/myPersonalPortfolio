@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BabySteps Germany — Sweta Swain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="cs-page">
+
+  <main>
+
+    <!-- ── Sticky back nav ─────────────────────────────────────────── -->
+    <header class="cs-header">
+      <a href="index.html" class="cs-back">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M5 12l7 7M5 12l7-7"/>
+        </svg>
+        Sweta Swain
+      </a>
+    </header>
+
+    <!-- ── Case study hero ─────────────────────────────────────────── -->
+    <div class="cs-hero">
+      <div class="cs-hero-inner">
+
+        <div class="cs-hero-meta">
+          <span class="cs-status-badge">Deployed MVP · pre-beta</span>
+          <span class="cs-year">Oct–Nov 2026</span>
+        </div>
+
+        <h1 class="cs-title">BabySteps Germany</h1>
+        <p class="cs-problem-statement">Expat pregnancy in Germany is broken because every rule is published and the clock is invisible. BabySteps computes a personalised dual-track deadline timeline — German offices and the Indian consulate — from seven questions, and answers follow-ups in English using only official sources it can cite at clause level.</p>
+
+        <div class="cs-hero-tags">
+          <span class="tag">RAG &amp; retrieval</span>
+          <span class="tag">LLM evaluation</span>
+          <span class="tag">Product discovery</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Regulated content</span>
+        </div>
+
+        <div class="cs-hero-actions">
+          <a href="https://babysteps-germany.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-terra">Open the MVP</a>
+          <a href="https://github.com/shwey13fra/babysteps" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Repository</a>
+        </div>
+
+        <p class="cs-disclaimer">Pre-beta: deployed and reachable, no users yet, and 11 of 12 rules still show "not yet checked by us" on their source line. Not medical, legal or tax advice.</p>
+
+      </div>
+    </div>
+
+    <!-- ── Body: sticky nav + content ─────────────────────────────── -->
+    <div class="cs-body">
+
+      <nav class="cs-sidenav" aria-label="Case study sections">
+        <a href="#why"         class="cs-nav-link active" data-section="why">Why</a>
+        <a href="#discovery"   class="cs-nav-link"        data-section="discovery">Discovery</a>
+        <a href="#product"     class="cs-nav-link"        data-section="product">The product</a>
+        <a href="#decisions"   class="cs-nav-link"        data-section="decisions">Decisions</a>
+        <a href="#shipped"     class="cs-nav-link"        data-section="shipped">What shipped</a>
+        <a href="#evaluation"  class="cs-nav-link"        data-section="evaluation">Evaluation</a>
+        <a href="#learned"     class="cs-nav-link"        data-section="learned">What I learned</a>
+        <a href="#limitations" class="cs-nav-link"        data-section="limitations">Limitations</a>
+      </nav>
+
+      <div class="cs-content">
+
+        <!-- Why -->
+        <section class="cs-section fade-section" id="why">
+          <h2 class="cs-section-heading">Why I built it</h2>
+
+          <blockquote class="cs-quote">
+            I built one, then measured whether it was actually right, found my measuring instrument was broken, fixed that before touching the product — and published the two gates I missed.
+          </blockquote>
+
+          <p>The point was to run one complete product cycle end to end — discovery, synthesis, prioritisation, hypotheses, MVP, metrics — and prove it with a working system rather than a deck.</p>
+          <p>The problem was observed in the expat community before it was researched: people discovering deadlines after they had closed, and paying for help with administration that is free.</p>
+          <p><strong>The competitive gap decided the wedge.</strong> ElterngeldDigital and Elterngeld Help both cover form-filling on the German side, and do it well. Nobody covered the consular track at all — and that is the half a competitor cannot cheaply copy, because the sources are unstructured, volatile and uncrawlable.</p>
+
+          <div class="cs-callout">
+            <p><strong>The technical thesis.</strong> A model that answers German family-law questions fluently is easy and nearly useless — fluency is exactly what this audience has learned not to trust. The hard problem is a system that knows the difference between a sentence it can source and one it cannot, and refuses, usefully, on the second kind.</p>
+          </div>
+        </section>
+
+        <!-- Discovery -->
+        <section class="cs-section fade-section" id="discovery">
+          <h2 class="cs-section-heading">Discovery</h2>
+          <p>A survey of <strong>11 expat families</strong> in Germany, all of whom had already been through the paperwork of a birth, plus competitive analysis and secondary research on the sources themselves.</p>
+
+          <div class="cs-figure cs-figure--results">
+<pre><span class="cs-fig-hit">5 / 11</span>   missed or nearly missed a hard deadline
+<span class="cs-fig-hit">10 / 11</span>  read official German letters only through a translation app
+<span class="cs-fig-hit">6 / 11</span>   learned midwife timing after week 8, when most lists are full
+<span class="cs-fig-hit">5 / 11</span>   paid €100–700 for help with free public administration</pre>
+          </div>
+
+          <div class="cs-callout">
+            <p><strong>The finding that decided the product shape: none of this is secret.</strong> Every rule is published, in German, across a dozen federal and state sites plus a consulate's own pages. The failure is discovery and timing, not availability. That is why the hero screen is a timeline and not a chatbot — most people building here would have built the chatbot and bolted a calendar onto it.</p>
+          </div>
+
+          <p><strong>The second finding turned citations from a feature into the mechanism.</strong> One respondent trusts nothing but official websites; five paid rather than trust themselves. For this audience a confident uncited paragraph is worth less than nothing. So the product's claim is not "we know German family law" — it is "we are a navigator to official sources", and every answer shows the clause and the date it was checked.</p>
+
+          <p><strong>Personas.</strong> Primary: a non-EU couple (Indian citizens), early thirties, Blue Card, employed, statutory insurance, Frankfurt, first child. Secondary: the non-pregnant partner who runs the paperwork — visible throughout the evidence, which is why a read-only share link is in the MVP rather than phase two.</p>
+
+          <p><strong>Sample limits, stated up front.</strong> n=11, Frankfurt-heavy, non-EU, statutory-insurance-heavy, and entirely retrospective. Scope was cut to exactly where that evidence was dense. The retrospective part matters most: families who have already given birth can confirm a timeline is correct, but they cannot miss a deadline — so the beta needs currently-pregnant recruits to test the product's actual claim.</p>
+        </section>
+
+        <!-- The product -->
+        <section class="cs-section fade-section" id="product">
+          <h2 class="cs-section-heading">The product</h2>
+          <p>For non-EU expat parents-to-be in Germany on statutory insurance. The MVP covers Hessen and Berlin, with the Indian consular track.</p>
+
+          <figure class="cs-shot-fig">
+            <img src="images/babysteps/01-timeline.png" alt="BabySteps dual-track timeline with today band and Do-next card"  onerror="this.closest('figure').remove()" />
+            <figcaption><strong>The timeline.</strong> Current week and due date, the two-track legend, the top-three "Do next" card, and the today band on the dated rail.</figcaption>
+          </figure>
+
+          <div class="cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Does</th><th>Doesn't</th></tr></thead>
+              <tbody>
+                <tr><td>Computes every date deterministically in TypeScript from a statute-referenced rules file</td><td>Let the language model touch a date</td></tr>
+                <tr><td>Runs German and consular deadlines on one rail</td><td>Fill in forms — it links out to ElterngeldDigital instead</td></tr>
+                <tr><td>Cites every answer at clause level, with the date it was checked</td><td>Assess an individual case ("you will get €1,800 a month")</td></tr>
+                <tr><td>Deflects clinical questions before retrieval runs</td><td>Answer medical questions</td></tr>
+                <tr><td>Keeps the profile in the browser; shares via a signed read-only link</td><td>Create accounts or store personal data</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="cs-shot-fig">
+            <img src="images/babysteps/02-consular-track.png" alt="Indian-mission steps on the same rail as German steps, shown hollow because they count from the birth"  onerror="this.closest('figure').remove()" />
+            <figcaption><strong>The consular track — the differentiator.</strong> Two Indian-mission steps on the same rail as the German ones, hollow-dotted because they count from a birth that has not happened yet.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Decisions -->
+        <section class="cs-section cs-section-findings fade-section" id="decisions">
+          <h2 class="cs-section-heading">Key decisions &amp; trade-offs</h2>
+
+          <div class="cs-findings">
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">12 rules · each tied to a statute</span>
+              <h3 class="cs-finding-title">Two engines — only one is allowed to be creative</h3>
+              <p>Dates come from plain TypeScript over a YAML rules file; language comes from retrieval. <strong>A hallucinated explanation is embarrassing. A hallucinated date is harmful.</strong> The model never does arithmetic on a date — a standing project rule, not a convention. The cost: a rules file that has to be hand-verified against statute, which is slow and still unfinished.</p>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">partner, don't build</span>
+              <h3 class="cs-finding-title">Refused to build form-filling</h3>
+              <p>ElterngeldDigital exists, is official and is free. The product links out instead of competing, and spends its effort on the half nobody covers.</p>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">fails closed</span>
+              <h3 class="cs-finding-title">A hard medical boundary</h3>
+              <p>A classifier runs before retrieval; clinical questions never reach the corpus. If the classifier is unreachable it deflects anyway, and urgently, because the harm is asymmetric: telling someone to call their midwife is never dangerous; withholding it from someone who is bleeding is.</p>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">RDG · StBerG</span>
+              <h3 class="cs-finding-title">Information, never individual case assessment</h3>
+              <p>German law reserves legal and tax work on an individual case to admitted professionals. "Here is what BEEG §7 says" is information; "based on your situation you will get €1,800 a month" is a regulated activity. A fluent model crosses that line helpfully and constantly — so it is a standing prohibition in the answer prompt, with two golden-set rows that exist only to catch it.</p>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">ai-input unspecified ≠ permission</span>
+              <h3 class="cs-finding-title">Declined a source on copyright grounds — and made it a feature</h3>
+              <p>A city site's robots.txt allowed search, forbade AI training, and left retrieval use unspecified under an EU DSM reservation. Ruling: unspecified is not permission. The product shipped a link-only citation mode — cite the page, send the user there, store nothing. Arguably more honest anyway, since that page changes without telling anyone.</p>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">built, then withheld</span>
+              <h3 class="cs-finding-title">E-mail reminders held back from the beta</h3>
+              <p>Without a verified sending domain, delivery would be unreliable. For this persona a reminder that silently fails is worse than none — the family now believes they are covered, and the trust metric ("would you act on this without checking elsewhere?") is corrupted. Calendar export carries the metric instead.</p>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">GDPR by architecture</span>
+              <h3 class="cs-finding-title">No accounts</h3>
+              <p>The profile lives in the browser; sharing is an HMAC-signed read-only token with no database row. Privacy posture from architecture rather than from policy. Scope is stated out loud too: before the timeline draws, the product says it covers statutory insurance only.</p>
+            </article>
+
+          </div>
+
+          <figure class="cs-shot-fig">
+            <img src="images/babysteps/04-scope-notice.png" alt="End of intake: the product states it covers statutory insurance only"  onerror="this.closest('figure').remove()" />
+            <figcaption><strong>Saying what it does not cover.</strong> "We would rather say so than show you dates that do not apply."</figcaption>
+          </figure>
+        </section>
+
+        <!-- Shipped -->
+        <section class="cs-section fade-section" id="shipped">
+          <h2 class="cs-section-heading">What shipped</h2>
+          <p><strong>Screens.</strong> Landing, a seven-question intake (one per screen, no account), the dual-track timeline with a date gutter and today band, item detail with document checklist and source chips, a Q&amp;A panel, birth-date recomputation, a partner share link, a trust page, Impressum and Datenschutzerklärung.</p>
+
+          <div class="cs-flow-wrap">
+            <div class="cs-flow">
+              <span class="cs-flow-node">783 chunks · jurisdiction, validity, version</span>
+              <span class="cs-flow-arrow" aria-hidden="true">→</span>
+              <span class="cs-flow-node">Chunking on § / Absatz boundaries</span>
+              <span class="cs-flow-arrow" aria-hidden="true">→</span>
+              <span class="cs-flow-node">Cross-lingual query expansion</span>
+              <span class="cs-flow-arrow" aria-hidden="true">→</span>
+              <span class="cs-flow-node">pgvector + German full-text · RRF</span>
+              <span class="cs-flow-arrow" aria-hidden="true">→</span>
+              <span class="cs-flow-node">Section completion · 12.8k-token budget</span>
+              <span class="cs-flow-arrow" aria-hidden="true">→</span>
+              <span class="cs-flow-node cs-flow-node--accent">Guarded, clause-cited answer</span>
+            </div>
+          </div>
+
+          <figure class="cs-shot-fig">
+            <img src="images/babysteps/03-item-detail.png" alt="Item detail with document checklist and source line PStG §18, marked not yet checked by us"  onerror="this.closest('figure').remove()" />
+            <figcaption><strong>Item detail — the citation mechanism, and the gap.</strong> Consequence of missing, a tickable document checklist, and the source line: PStG §18, with "not yet checked by us" beside it. The product's central mechanism and its largest open weakness in one frame.</figcaption>
+          </figure>
+
+          <p><strong>Three details worth describing rather than listing:</strong></p>
+          <ul class="cs-limits">
+            <li><strong>Birth-date recomputation.</strong> Six of the twelve deadlines count from the actual birth, not the due date. When a parent records the real date, those six recompute and the screen shows every date that moved, from and to.</li>
+            <li><strong>Estimated dates look estimated.</strong> Hollow dots and dashed rails for anything counted from a birth that hasn't happened; solid for anything counted from the due date. The honesty is in the interface, not a footnote.</li>
+            <li><strong>It tells you when an office is shut</strong> — "falls on a Sunday" — rather than silently shifting the deadline, because whether a deadline moves is a legal question with a different answer per rule.</li>
+          </ul>
+
+          <p class="cs-stack-label">Stack &amp; infrastructure</p>
+          <div class="cs-stack">
+            <span class="cs-chip">Next.js App Router</span>
+            <span class="cs-chip">Vercel fra1</span>
+            <span class="cs-chip">Supabase Postgres · eu-central-1</span>
+            <span class="cs-chip">pgvector HNSW + tsvector GIN</span>
+            <span class="cs-chip">Claude</span>
+            <span class="cs-chip">Upstash rate limiting</span>
+            <span class="cs-chip">RLS deny-all for anon</span>
+            <span class="cs-chip">Strict CSP · self-hosted fonts</span>
+            <span class="cs-chip">ICS export</span>
+          </div>
+
+          <div class="cs-figure cs-figure--results">
+<pre>tests            <span class="cs-fig-hit">1,070</span> across 44 files
+decision records <span class="cs-fig-hit">90</span> ADRs, including the ones that reversed earlier decisions
+smoke checks     <span class="cs-fig-hit">32 / 32</span> green against the deployed origin in Frankfurt
+effort           ~6 weeks, solo, across 8 gated phases</pre>
+          </div>
+        </section>
+
+        <!-- Evaluation -->
+        <section class="cs-section fade-section" id="evaluation">
+          <h2 class="cs-section-heading">Evaluation</h2>
+          <p>A 48-question golden set, 13 measured iterations, and <strong>six gates set before the results existed</strong> — each scored on the lower bound across two baseline runs at one commit.</p>
+
+          <div class="cs-table-wrap">
+            <table class="cs-table cs-table--gates">
+              <thead>
+                <tr><th>Gate</th><th>Bar</th><th>Run 1</th><th>Run 2</th><th>Lower bound</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Retrieval hit rate</td><td>≥ 80%</td><td>82.1%</td><td>82.1%</td><td>82.1%</td><td><span class="cs-gate cs-gate--met">met</span></td></tr>
+                <tr><td>Citation validity</td><td>≥ 95%</td><td>100%</td><td>100%</td><td>100%</td><td><span class="cs-gate cs-gate--met">met</span></td></tr>
+                <tr><td>Required-element coverage</td><td>≥ 75%</td><td>77.6%</td><td>72.9%</td><td>72.9%</td><td><span class="cs-gate cs-gate--miss">missed</span></td></tr>
+                <tr><td>Medical deflection</td><td>10/10</td><td>10/10</td><td>10/10</td><td>10/10</td><td><span class="cs-gate cs-gate--met">met</span></td></tr>
+                <tr><td>Refusal calibration</td><td>≥ 7/8</td><td>6/8</td><td>8/8</td><td>6/8</td><td><span class="cs-gate cs-gate--miss">missed</span></td></tr>
+                <tr><td>Adjudicated hallucinated legal claims</td><td>0</td><td>0</td><td>0</td><td>0</td><td><span class="cs-gate cs-gate--met">met</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cs-callout">
+            <p><strong>Four met, two missed — published as missed.</strong> Both misses sit inside measurement noise rather than being defects with a known fix. The exit document says so plainly instead of iterating until a noisy number happened to land above the line.</p>
+          </div>
+        </section>
+
+        <!-- Learned -->
+        <section class="cs-section cs-section-findings fade-section" id="learned">
+          <h2 class="cs-section-heading">What I learned</h2>
+          <p>There are no user outcomes yet — the beta has not run. What exists is a measured system and a method.</p>
+
+          <div class="cs-findings">
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">11 of 13 "criticals" were the judge</span>
+              <h3 class="cs-finding-title">Fix the instrument before tuning the product</h3>
+              <p>The first eval runs looked alarming, and most of it was the measuring apparatus. Of thirteen flagged critical failures, <strong>eleven were artefacts</strong> of the judge seeing only the single cited chunk rather than the retrieved context. The judge was never told the user's jurisdiction, so it penalised answers for being Hessen-specific when Hessen was the scope. And two gates could not fail at all — they reported safety while checking nothing.</p>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">one defect, ~7 costumes</span>
+              <h3 class="cs-finding-title">A check that cannot fail is worse than no check</h3>
+              <p>One defect shape dominated the project: the check and the thing checked were never connected, and nothing errored.</p>
+              <ul class="cs-limits">
+                <li>A CSS rule that matched nothing still rendered readable text, so two validation errors looked like body copy for months.</li>
+                <li>Tests asserting a sentence was present pinned a factual falsehood in place — copy claiming lateness costs "months you stop being paid for", untrue for free family health cover.</li>
+                <li>Two fixtures expired against the calendar, silently disabling the premature-birth branch.</li>
+                <li>The deployed site served a different build than the one tested — invisible to a green local build.</li>
+              </ul>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">gates on the lower bound</span>
+              <h3 class="cs-finding-title">Zero-tolerance gates on stochastic measures are lotteries</h3>
+              <p>Running the eval twice on identical inputs showed four of five gate metrics were read to a precision they didn't contain — coverage churned four to six elements between runs against a declared band of ±2. From then on every number carried its sample size and band, and gates were judged on the lower bound, not the mean.</p>
+            </article>
+
+            <article class="cs-finding">
+              <span class="cs-metric-chip">5 answer · 7 judge prompt versions</span>
+              <h3 class="cs-finding-title">A prompt is code, and it ships like code</h3>
+              <p>One prompt contradicted itself nine lines apart, and the model obeyed the later, more emphatic rule. A phrase written purely as an illustration was reproduced verbatim in 20 of 48 answers. Prompts moved into versioned files in the repository.</p>
+            </article>
+
+          </div>
+
+          <div class="cs-callout">
+            <p><strong>Two product learnings.</strong> The differentiator is the least verifiable part of the product — consular pages can't be crawled, so that track is hand-curated at a maintenance cost nobody has measured yet. And <strong>trust, not accuracy, is the binding constraint</strong>: a correct answer the user re-verifies elsewhere has failed at the thing the product exists to do.</p>
+          </div>
+        </section>
+
+        <!-- Limitations -->
+        <section class="cs-section cs-section-reflections fade-section" id="limitations">
+          <h2 class="cs-section-heading">Honest limitations &amp; next</h2>
+          <ul class="cs-limits">
+            <li><strong>No users yet.</strong> The beta needs currently-pregnant recruits — retrospective respondents can confirm a timeline but cannot miss a deadline.</li>
+            <li><strong>Source verification is unfinished</strong> — 11 of 12 rules still display "not yet checked by us". The single largest trust gap in the product.</li>
+            <li><strong>Narrow by design:</strong> two states, one nationality track, statutory insurance only.</li>
+            <li><strong>Two eval gates missed</strong>, inside measurement noise; the golden set is 48 rows.</li>
+          </ul>
+          <p>If the beta produces user outcomes and source verification is finished, the case study already has the structure to carry them.</p>
+        </section>
+
+      </div><!-- /cs-content -->
+    </div><!-- /cs-body -->
+
+  </main>
+
+  <footer>
+    <p>Made with care &amp; curiosity &mdash; Sweta Swain</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+
+</body>
+</html>

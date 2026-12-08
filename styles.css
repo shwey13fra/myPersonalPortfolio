@@ -1126,7 +1126,7 @@ footer {
   margin: 0 auto;
   padding: var(--sp-16) var(--sp-8);
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: var(--sp-16);
   align-items: start;
 }
@@ -1344,7 +1344,7 @@ footer {
 /* ─── Mobile ─────────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .cs-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-8);
     padding: var(--sp-8) var(--sp-6);
   }
@@ -2016,3 +2016,14 @@ footer {
     right: 14px;
   }
 }
+
+/* ─── Case-study screenshots + eval gate badges (BabySteps) ─────────── */
+.cs-shot-fig { margin: var(--sp-6) auto; max-width: 384px; }
+.cs-shot-fig img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm);
+  border: 1px solid rgba(28, 25, 23, 0.12); box-shadow: var(--shadow-sm); }
+.cs-shot-fig figcaption { margin-top: var(--sp-3); font-size: var(--text-sm); line-height: 1.6; color: var(--text-muted); }
+.cs-table--gates td:not(:first-child), .cs-table--gates th:not(:first-child) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cs-gate { display: inline-block; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px; }
+.cs-gate--met  { color: #2f7d4f; background: rgba(74, 190, 120, 0.14); }
+.cs-gate--miss { color: #a4472a; background: rgba(194, 113, 79, 0.16); }
